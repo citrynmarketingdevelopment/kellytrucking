@@ -1,5 +1,6 @@
 'use client';
 
+import { photos } from '@/lib/photos';
 import { useEffect, useRef, useState } from 'react';
 
 export function HeroVideo() {
@@ -27,7 +28,7 @@ export function HeroVideo() {
       ref={video}
       className="hero-video"
       loop muted playsInline preload="metadata"
-      poster="/photos/mack-truck.webp"
+      poster={photos.hero.src}
       aria-hidden="true"
       onPlay={() => setPaused(false)}
       onPause={() => setPaused(true)}

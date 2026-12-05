@@ -2,13 +2,14 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import { photos } from '@/lib/photos';
 import { services } from '@/lib/content';
 
 const cards = [
-  { title: 'Dirt & Materials', image: 'service-materials.webp' },
-  { title: 'Trucking Services', image: 'rear-profile.webp' },
-  { title: 'Cut & Fill', image: 'asphalt-delivery.webp' },
-  { title: 'Site Preparation', image: 'service-site.webp' },
+  { title: 'Dirt & Materials', photo: photos.materials },
+  { title: 'Trucking Services', photo: photos.fleet },
+  { title: 'Cut & Fill', photo: photos.rear },
+  { title: 'Site Preparation', photo: photos.site },
 ];
 
 export function ServiceCards() {
@@ -23,7 +24,7 @@ export function ServiceCards() {
         if (event.pointerType === 'mouse' && !event.currentTarget.parentElement?.querySelector('button:focus-visible')) setActive(index);
       }}
     >
-      <Image className="service-card-photo" src={`/photos/${cards[index].image}`} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 45vw" />
+      <Image className="service-card-photo" src={cards[index].photo.src} alt={cards[index].photo.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 45vw" />
       <div className="service-card-shade" />
       <div className="service-card-copy">
         <h3 id={`home-service-title-${index}`}>{cards[index].title}</h3>

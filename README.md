@@ -1,6 +1,6 @@
 # Kelly Trucking
 
-Responsive Home, Services, and Contact pages matching the original Kelly Trucking Pen design, including the original green and cream palette, Tomorrow and Alata typefaces, logos, and jobsite photography.
+Responsive Home, Services, and Contact pages matching the original Kelly Trucking Pen design, including the white, black, and charcoal palette, Tomorrow and Alata typefaces, logos, and jobsite photography.
 
 ## Run locally
 
@@ -41,3 +41,11 @@ Before public launch, confirm the dispatch email, phone, address, service claims
 ## Verification
 
 Lint, TypeScript checks, and a production Next.js build pass. `npm run verify -- http://localhost:3000` checks the running build’s server-rendered content, metadata, structured data, local assets, redirects, robots and sitemap. Browser QA checks all three routes at 1440, 768, 390, and 320 pixels for horizontal overflow, missing images, and runtime errors. Contact form QA verifies validation and that the email draft preserves special characters. Navigation, phone links, and email destinations are also checked.
+
+## Website photo selection (December 2026)
+
+All displayed photographs now come from the reviewed Kelly truck WebPs in `public/photos/kelly/`. Their shared descriptions and dimensions are defined in `src/lib/photos.ts`, including the hero poster and social sharing image. The source filenames, website filenames, alt text, and placements are recorded in `design/Photo selections and alt text.csv`. Copies of the nine selected source WebPs and a labeled preview are in `../Kelly Website Selected Photos/`. Original source files remain unchanged.
+
+Cream surfaces and lettering have been replaced with white, including the footer logo. Media uses neutral black shading for readable white copy; no green media tint remains. Green remains only in the original logo and in the source photography.
+
+The contact banner reuses the homepage Kelly truck side-view photograph beside a compact white contact panel. All interface colors, including buttons, navigation, form previews, hover states, and focus indicators, are neutral. The original logo and unaltered photographs retain their own colors.

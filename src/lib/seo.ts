@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { photos } from './photos';
 import { services } from './content';
 
 function configuredOrigin(value: string | undefined): string | undefined {
@@ -32,7 +33,7 @@ export type PagePath = keyof typeof pages;
 
 export function pageMetadata(path: PagePath): Metadata {
   const { title, description } = pages[path];
-  const shareImage = siteUrl ? `${siteUrl}/photos/mack-truck.webp` : undefined;
+  const shareImage = siteUrl ? `${siteUrl}${photos.hero.src}` : undefined;
   return {
     title, description,
     robots: { index: Boolean(siteUrl), follow: true, 'max-image-preview': 'large' },
@@ -40,7 +41,7 @@ export function pageMetadata(path: PagePath): Metadata {
     openGraph: {
       type: 'website', siteName: 'Kelly Trucking LLC', locale: 'en_US', title, description,
       ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}),
-      ...(shareImage ? { images: [{ url: shareImage, alt: 'Kelly Trucking Mack dump truck at a California jobsite' }] } : {}),
+      ...(shareImage ? { images: [{ url: shareImage, alt: photos.hero.alt }] } : {}),
     },
     twitter: { card: 'summary_large_image', title, description, ...(shareImage ? { images: [shareImage] } : {}) },
   };
@@ -53,7 +54,7 @@ export function structuredData(path: PagePath) {
     '@type': 'Organization', name: 'Kelly Trucking LLC', telephone: '+1-661-361-7640',
     email: 'dispatch@kellytrucking.net',
     address: { '@type': 'PostalAddress', streetAddress: '6310 Stewart Way', addressLocality: 'Bakersfield', addressRegion: 'CA', postalCode: '93308', addressCountry: 'US' },
-    ...(siteUrl ? { '@id': absolute('/#organization'), url: absolute('/'), logo: absolute('/kelly-logo-original.svg'), image: absolute('/photos/mack-truck.webp') } : {}),
+    ...(siteUrl ? { '@id': absolute('/#organization'), url: absolute('/'), logo: absolute('/kelly-logo-original.svg'), image: absolute(photos.hero.src) } : {}),
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Materials, Hauling And Site Services', itemListElement: services.map(service => ({
       '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title, description: service.description, ...(siteUrl ? { url: absolute('/services/') } : {}) },
     })) },
