@@ -34,7 +34,7 @@ export function HeroVideo() {
       onPause={() => setPaused(true)}
       onError={() => setFailed(true)}
     >
-      <source src="/videos/kelly-trucking-header.webm" type="video/webm" />
+      <source src="/videos/kelly-trucking-header-v2.webm" type="video/webm" />
     </video>
     <button className="hero-video-toggle" type="button" onClick={() => {
       const media = video.current;
