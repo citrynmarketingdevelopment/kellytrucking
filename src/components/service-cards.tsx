@@ -6,10 +6,8 @@ import { photos } from '@/lib/photos';
 import { services } from '@/lib/content';
 
 const cards = [
-  { title: 'Dirt & Materials', photo: photos.materials },
-  { title: 'Trucking Services', photo: photos.fleet },
-  { title: 'Cut & Fill', photo: photos.rear },
-  { title: 'Site Preparation', photo: photos.site },
+  { photo: photos.truckingCard },
+  { photo: photos.aggregatesCard },
 ];
 
 export function ServiceCards() {
@@ -24,10 +22,10 @@ export function ServiceCards() {
         if (event.pointerType === 'mouse' && !event.currentTarget.parentElement?.querySelector('button:focus-visible')) setActive(index);
       }}
     >
-      <Image className="service-card-photo" src={cards[index].photo.src} alt={cards[index].photo.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 45vw" />
+      <Image className="service-card-photo" src={cards[index].photo.src} alt={cards[index].photo.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 70vw" />
       <div className="service-card-shade" />
       <div className="service-card-copy">
-        <h3 id={`home-service-title-${index}`}>{cards[index].title}</h3>
+        <h3 id={`home-service-title-${index}`}>{service.title}</h3>
         <div className="service-card-detail" id={`home-service-description-${index}`} hidden={active !== index}>
           <p>{service.description}</p>
         </div>

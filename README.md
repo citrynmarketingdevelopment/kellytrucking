@@ -44,8 +44,14 @@ Lint, TypeScript checks, and a production Next.js build pass. `npm run verify --
 
 ## Website photo selection (December 2026)
 
-All displayed photographs now come from the reviewed Kelly truck WebPs in `public/photos/kelly/`. Their shared descriptions and dimensions are defined in `src/lib/photos.ts`, including the hero poster and social sharing image. The source filenames, website filenames, alt text, and placements are recorded in `design/Photo selections and alt text.csv`. Copies of the nine selected source WebPs and a labeled preview are in `../Kelly Website Selected Photos/`. Original source files remain unchanged.
+All displayed photographs now come from the reviewed Kelly truck WebPs in `public/photos/kelly/`. Their shared descriptions and dimensions are defined in `src/lib/photos.ts`, including the hero poster and social sharing image. The source filenames, website filenames, alt text, and placements are recorded in `design/Photo selections and alt text.csv`. Copies of the current selected source WebPs and a labeled preview are in `../Kelly Website Selected Photos/`. Original source files remain unchanged.
 
 Cream surfaces and lettering have been replaced with white, including the footer logo. Media uses neutral black shading for readable white copy; no green media tint remains. Green remains only in the original logo and in the source photography.
 
-The contact banner reuses the homepage Kelly truck side-view photograph beside a compact white contact panel. All interface colors, including buttons, navigation, form previews, hover states, and focus indicators, are neutral. The original logo and unaltered photographs retain their own colors.
+The contact banners pair their messages with Kelly truck photographs beside compact white contact panels. All interface colors, including buttons, navigation, form previews, hover states, and focus indicators, are neutral. The original logo and unaltered photographs retain their own colors.
+
+## Local service revision (December 7, 2026)
+
+The service offering is Trucking Services first, then Aggregates (rock, gravel, and sand). The truck list is Transfer Trucks, Bottom Dumps, and Rock Trucks. Cut-and-fill, site preparation, and dirt service claims have been removed from visible copy, contact choices, and search metadata. Existing photographs keep accurate scene descriptions. The hero title and slogan have shadows as requested.
+
+The photo refresh uses 13 distinct Kelly truck WebPs, with separate images for each displayed placement across Home, Services, and Contact. The wide homepage panorama is unchanged. The selection CSV and the local review folder show the current photos; older selections are in the review folder’s `Previously used` subfolder.

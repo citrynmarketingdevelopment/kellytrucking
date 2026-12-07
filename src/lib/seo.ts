@@ -15,18 +15,18 @@ export const siteUrl = configuredOrigin(process.env.SITE_URL);
 export const pages = {
   '/': {
     label: 'Home', type: 'WebPage',
-    title: 'Kelly Trucking LLC | Materials & Dump-Truck Hauling In Bakersfield',
-    description: 'Material supply, dump-truck hauling, cut and fill, and site preparation based in Bakersfield. Dirt, rock, gravel, sand, and asphalt for Kern County and California projects.',
+    title: 'Kelly Trucking LLC | Rock, Gravel & Sand Hauling In Bakersfield',
+    description: 'Rock, gravel, and sand hauling based in Bakersfield. Kelly Trucking coordinates trucking and aggregate supply for Kern County and California projects.',
   },
   '/services/': {
     label: 'Services', type: 'WebPage',
-    title: 'Material Supply, Hauling & Site Services | Kelly Trucking LLC',
-    description: 'Source dirt, clean fill, rock, gravel, sand, and asphalt. Kelly Trucking coordinates material delivery, dump-truck hauling, cut and fill, and site preparation.',
+    title: 'Trucking & Aggregate Supply | Kelly Trucking LLC',
+    description: 'Book trucking or source rock, gravel, and sand. Kelly Trucking coordinates aggregate supply and hauling around your material, route, and delivery schedule.',
   },
   '/contact/': {
     label: 'Contact', type: 'ContactPage',
     title: 'Contact Kelly Dispatch | Kelly Trucking LLC',
-    description: 'Request materials, dump-truck hauling, or site work. Contact Kelly Trucking in Bakersfield at (661) 361-7640 or prepare a project inquiry for dispatch.',
+    description: 'Request trucking or aggregate supply for rock, gravel, and sand. Contact Kelly Trucking in Bakersfield at (661) 361-7640 or prepare a project inquiry for dispatch.',
   },
 } as const;
 export type PagePath = keyof typeof pages;
@@ -55,7 +55,7 @@ export function structuredData(path: PagePath) {
     email: 'dispatch@kellytrucking.net',
     address: { '@type': 'PostalAddress', streetAddress: '6310 Stewart Way', addressLocality: 'Bakersfield', addressRegion: 'CA', postalCode: '93308', addressCountry: 'US' },
     ...(siteUrl ? { '@id': absolute('/#organization'), url: absolute('/'), logo: absolute('/kelly-logo-original.svg'), image: absolute(photos.hero.src) } : {}),
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Materials, Hauling And Site Services', itemListElement: services.map(service => ({
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Trucking And Aggregate Supply', itemListElement: services.map(service => ({
       '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title, description: service.description, ...(siteUrl ? { url: absolute('/services/') } : {}) },
     })) },
   }, {
