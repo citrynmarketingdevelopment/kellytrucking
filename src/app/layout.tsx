@@ -6,7 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   ...pageMetadata('/'),
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  icons: { icon: '/kelly-logo-original.svg' },
+  icons: { icon: { url: '/kelly-logo-final.svg', type: 'image/svg+xml', sizes: 'any' } },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><a href="#main" className="skip-link">Skip To Content</a><SiteHeader /><main id="main">{children}</main><SiteFooter /></body></html>;
