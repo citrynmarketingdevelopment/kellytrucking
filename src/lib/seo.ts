@@ -53,7 +53,7 @@ export function structuredData(path: PagePath) {
   const graph: object[] = [{
     '@type': 'Organization', name: 'Kelly Trucking LLC', telephone: '+1-661-361-7640',
     email: 'dispatch@kellytrucking.net',
-    address: { '@type': 'PostalAddress', streetAddress: '6310 Stewart Way', addressLocality: 'Bakersfield', addressRegion: 'CA', postalCode: '93308', addressCountry: 'US' },
+    address: { '@type': 'PostalAddress', streetAddress: '21215 Kratzmeyer Rd', addressLocality: 'Bakersfield', addressRegion: 'CA', postalCode: '93314', addressCountry: 'US' },
     ...(siteUrl ? { '@id': absolute('/#organization'), url: absolute('/'), logo: absolute('/kelly-logo-original.svg'), image: absolute(photos.hero.src) } : {}),
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Trucking And Aggregate Supply', itemListElement: services.map(service => ({
       '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title, description: service.description, ...(siteUrl ? { url: absolute('/services/') } : {}) },
